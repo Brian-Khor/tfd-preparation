@@ -26,6 +26,25 @@ Each chain has $H_{L/R} = J \sum_i Z_i Z_{i+1} + h_x \sum_i X_i + h_z \sum_i Z_i
 In the MPS notebooks the left and right chains are interleaved: odd sites belong to the
 left chain and even sites to the right chain.
 
+## Thermodynamics of almost-TFD states
+
+`almost_tfd_thermodynamics/almost_tfd_thermo.py` (Python) computes, by exact diagonalization,
+the ground state of the coupled Hamiltonian without the penalty term for a sweep of $c$, for the
+chaotic MFIM $(J, h_x, h_z) = (1, 1, 0.5)$ and the integrable chain $h_z = 0$. For each $c$ it
+records $\langle H_L \rangle$, $\mathrm{Var}(H_L)$, $\mathrm{Cov}(H_L, H_R)$, the entanglement
+entropy, the best-fit $\beta_\star$, the fidelity with the TFD and the trace distance to the Gibbs
+state, plus the spectrum of $H_0$. These are the data behind the paper's thermodynamics figure,
+which compares the energy and entropy reconstructed from the almost-TFD state with the exact
+Gibbs state ($N = 6, 8, 10$).
+
+```bash
+python almost_tfd_thermodynamics/almost_tfd_thermo.py 10 chaotic --outdir data   # or: tfim
+```
+
+It writes `raw_<model>_N<N>.json`. It needs NumPy and SciPy. $N = 10$ (a $2^{20}$-dimensional
+state) takes much longer than $N = 6$ or $8$. The script that turns these files into the figure
+is not included yet.
+
 ## Requirements
 
 Julia notebooks (run with Julia 1.11):
@@ -40,7 +59,7 @@ using Pkg
 Pkg.add(["ITensors", "ITensorMPS", "Plots", "IJulia"])
 ```
 
-The Python notebook needs NumPy, SciPy and Matplotlib.
+The Python notebook needs NumPy, SciPy and Matplotlib; the thermodynamics script needs NumPy and SciPy.
 
 ## Running
 
