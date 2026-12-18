@@ -37,13 +37,21 @@ state, plus the spectrum of $H_0$. These are the data behind the paper's thermod
 which compares the energy and entropy reconstructed from the almost-TFD state with the exact
 Gibbs state ($N = 6, 8, 10$).
 
+`almost_tfd_thermodynamics/plot_almost_tfd_thermo.py` turns these files into the figure: it
+reconstructs $\beta(c)$ and $S(c)$ from $\mathrm{Var}(H_L)$ (or $\mathrm{Cov}(H_L, H_R)$) along the
+$c$ sweep, using $d\beta = -dE/\mathrm{Var}$ and $dS = \beta\, dE$ anchored by the
+high-temperature expansion, and compares with the exact Gibbs energy and entropy.
+
 ```bash
-python almost_tfd_thermodynamics/almost_tfd_thermo.py 10 chaotic --outdir data   # or: tfim
+for m in chaotic tfim; do for N in 6 8 10; do
+  python almost_tfd_thermodynamics/almost_tfd_thermo.py $N $m --outdir data
+done; done
+python almost_tfd_thermodynamics/plot_almost_tfd_thermo.py data --out almost_tfd_thermo
 ```
 
-It writes `raw_<model>_N<N>.json`. It needs NumPy and SciPy. $N = 10$ (a $2^{20}$-dimensional
-state) takes much longer than $N = 6$ or $8$. The script that turns these files into the figure
-is not included yet.
+The first script writes `raw_<model>_N<N>.json` and needs NumPy and SciPy; $N = 10$
+(a $2^{20}$-dimensional state) takes much longer than $N = 6$ or $8$. The plotting script
+writes `almost_tfd_thermo.pdf` and `.png` and needs NumPy and Matplotlib.
 
 ## Requirements
 
@@ -59,7 +67,7 @@ using Pkg
 Pkg.add(["ITensors", "ITensorMPS", "Plots", "IJulia"])
 ```
 
-The Python notebook needs NumPy, SciPy and Matplotlib; the thermodynamics script needs NumPy and SciPy.
+The Python notebook needs NumPy, SciPy and Matplotlib; the thermodynamics scripts need NumPy, SciPy and Matplotlib.
 
 ## Running
 
