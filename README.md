@@ -53,6 +53,15 @@ The first script writes `raw_<model>_N<N>.json` and needs NumPy and SciPy; $N = 
 (a $2^{20}$-dimensional state) takes much longer than $N = 6$ or $8$. The plotting script
 writes `almost_tfd_thermo.pdf` and `.png` and needs NumPy and Matplotlib.
 
+## Spin SYK (Fig. 4)
+
+`spin_syk_tfd/`, written by Nadie LiTenn, has the exact-diagonalization code (Julia) and data
+for the spin SYK results of Sec. III B: the best-fit $\beta_\star(c)$ and the fidelity with the
+TFD for $N = 8$, $q = 2, 4, 6$, averaged over 10 disorder realizations, with the scripts that
+draw Fig. 4 (with error bars) and the fidelity against $\beta_\star$. It has its own
+`Project.toml`, so run its commands from inside that folder; see
+[`spin_syk_tfd/README.md`](spin_syk_tfd/README.md).
+
 ## Requirements
 
 Julia notebooks (run with Julia 1.11):
