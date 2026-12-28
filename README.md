@@ -2,6 +2,7 @@
 
 Numerical code for the paper *Preparing High-Fidelity Thermofield Double States*
 ([arXiv:2605.03017](https://arxiv.org/abs/2605.03017)).
+The spin SYK code in [`spin_syk_tfd/`](spin_syk_tfd/) was written by Nadie LiTenn.
 
 The notebooks study how well the ground state of two coupled copies of the mixed-field Ising
 model (MFIM),
@@ -55,8 +56,8 @@ writes `almost_tfd_thermo.pdf` and `.png` and needs NumPy and Matplotlib.
 
 ## Spin SYK (Fig. 4)
 
-`spin_syk_tfd/`, written by Nadie LiTenn, has the exact-diagonalization code (Julia) and data
-for the spin SYK results of Sec. III B: the best-fit $\beta_\star(c)$ and the fidelity with the
+Nadie LiTenn wrote this part of the code. `spin_syk_tfd/` has the exact-diagonalization code
+(Julia) and data for the spin SYK results of Sec. III B: the best-fit $\beta_\star(c)$ and the fidelity with the
 TFD for $N = 8$, $q = 2, 4, 6$, averaged over 10 disorder realizations, with the scripts that
 draw Fig. 4 (with error bars) and the fidelity against $\beta_\star$. It has its own
 `Project.toml`, so run its commands from inside that folder; see
